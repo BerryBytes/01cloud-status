@@ -1,0 +1,8 @@
+.env
+.git
+.github
+.codex
+frontend/node_modules
+frontend/dist
+cover.out
+bin

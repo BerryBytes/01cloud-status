@@ -49,10 +49,11 @@ func (s Service) GetServiceStatus() ([]ServiceStatus, error) {
 		if slices.Contains(services, deploy.Name) {
 			isOperational := false
 			kind := "Warning"
-			if deploy.Status.ReadyReplicas == deploy.Status.Replicas {
+			switch deploy.Status.ReadyReplicas {
+			case deploy.Status.Replicas:
 				isOperational = true
 				kind = "Normal"
-			} else if deploy.Status.ReadyReplicas == 0 {
+			case 0:
 				kind = "Critical"
 			}
 			status = append(status, ServiceStatus{
@@ -97,7 +98,7 @@ func (s Service) processEvents(ch <-chan watch.Event) {
 			return
 		}
 		evt := event.Object.(*v1.Event)
-		if evt.CreationTimestamp.Time.After(lastTimestamp) || evt.CreationTimestamp.Time.Equal(lastTimestamp) {
+		if evt.CreationTimestamp.After(lastTimestamp) || evt.CreationTimestamp.Time.Equal(lastTimestamp) {
 
 			switch event.Type {
 			case watch.Added:

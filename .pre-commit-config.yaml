@@ -63,7 +63,7 @@ repos:
 
       - id: govulncheck
         name: govulncheck
-        entry: bash -c 'GOTOOLCHAIN=go1.25.8 go run golang.org/x/vuln/cmd/govulncheck@latest ./...'
+        entry: bash -c 'GOTOOLCHAIN=go1.27.5 go run golang.org/x/vuln/cmd/govulncheck@latest ./...'
         language: system
         pass_filenames: false
 

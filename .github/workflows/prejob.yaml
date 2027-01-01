@@ -10,13 +10,26 @@ on:
       - hotfix/**
       - refactor/**
       - test/**
+permissions:
+  contents: read
+
 jobs:
   lint:
     name: Lint
-    secrets: inherit
-    uses: BerryBytes/workflows/.github/workflows/lint.yaml@main
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lint
+        run: docker run --rm -v "$PWD:/app" -w /app golangci/golangci-lint:v2.16.0 golangci-lint run --timeout 10m ./...
+
   test:
     name: Test
-    needs: Lint
-    secrets: inherit
-    uses: BerryBytes/workflows/.github/workflows/test.yaml@main
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Test
+        run: make test
